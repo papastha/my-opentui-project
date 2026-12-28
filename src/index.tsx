@@ -1,22 +1,44 @@
-import { createCliRenderer } from "@opentui/core";
-import { createRoot } from "@opentui/react";
+import { createCliRenderer, BoxRenderable, TextRenderable, ImageRenderable } from "@opentui/core";
 
-function App() {
-  return (
-    <box flexGrow={1}>
-      <image source="./bg/background.jpg" width="100%" height="100%" fit="cover" />
-      <box
-        position="absolute"
-        top={0} left={0}
-        width="100%" height="100%" alignItems="center" justifyContent="center"
-      >
-        <text fg="#ffffff">pasta's pomodoro</text>
-        <text fg="#ffffff">25:00</text>
-        <text fg="#ffffff">start reset</text>
-      </box>
-    </box>
-  );
-}
+const renderer = await createCliRenderer({ exitOnCtrlC: true });
 
-const renderer = await createCliRenderer();
-createRoot(renderer).render(<App />);
+const background = new ImageRenderable(renderer, {
+  source: "./bg/backgrond.jpg",
+  width: "100%",
+  height: "100%",
+  fit: "cover"
+});
+
+renderer.root.add(background);
+
+const box = new BoxRenderable(renderer, {
+  width: "100%",
+  height: "100%",
+  alignItems: "center",
+  justifyContent: "center",
+  flexDirection: "column",
+  gap: 1
+})
+
+renderer.root.add(box);
+
+const title = new TextRenderable(renderer, {
+  content: "Pastadoro",
+  fg: "#000000"
+})
+
+const clock = new TextRenderable(renderer, {
+  content: "25:00",
+  fg: "#000000"
+})
+
+const controls = new TextRenderable(renderer, {
+  content: "[ SPACE ] start / pause\n[ R ] reset",
+  fg: "#000000"
+})
+
+box.add(title);
+box.add(clock);
+box.add(controls);
+
+renderer.start()
